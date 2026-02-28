@@ -1,0 +1,14 @@
+import React from "react";
+
+function LoadCard({ load }) {
+  return (
+    <div className="load-card">
+      <h3>{load.title}</h3>
+      <p>Pickup: {load.pickupLocation}</p>
+      <p>Dropoff: {load.dropoffLocation}</p>
+      <p>Required Vehicle: {load.requiredVehicle}</p>
+    </div>
+  );
+}
+
+export default LoadCard;

@@ -1,0 +1,26 @@
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import LoadCard from "./LoadCard";
+
+function Marketplace() {
+  const [loads, setLoads] = useState([]);
+
+  useEffect(() => {
+    async function fetchLoads() {
+      const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/loads`);
+      setLoads(res.data);
+    }
+    fetchLoads();
+  }, []);
+
+  return (
+    <div>
+      <h2>Marketplace</h2>
+      {loads.map((load) => (
+        <LoadCard key={load._id} load={load} />
+      ))}
+    </div>
+  );
+}
+
+export default Marketplace;

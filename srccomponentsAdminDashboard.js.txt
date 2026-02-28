@@ -1,0 +1,26 @@
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+
+function AdminDashboard() {
+  const [kpis, setKpis] = useState({});
+
+  useEffect(() => {
+    async function fetchKpis() {
+      const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/admin/kpis`);
+      setKpis(res.data);
+    }
+    fetchKpis();
+  }, []);
+
+  return (
+    <div>
+      <h2>Admin Dashboard</h2>
+      <p>Total Users: {kpis.totalUsers}</p>
+      <p>Total Loads: {kpis.totalLoads}</p>
+      <p>Active Loads: {kpis.activeLoads}</p>
+      <p>Completed Loads: {kpis.completedLoads}</p>
+    </div>
+  );
+}
+
+export default AdminDashboard;
